@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A little surprise for Zoza</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Great+Vibes&family=Markazi+Text:wght@400&family=Playfair+Display:wght@500&family=Amiri:wght@400&family=El+Messiri:wght@500&display=swap">
+<style>
+:root{color-scheme:dark;--brown:#3B2420;--deep:#241310;--hot:#FF3D8B;--gold:#EFC2B8;--white:#FFF6F1}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#4A2E28 0%,var(--brown) 55%,var(--deep) 100%);color:var(--white);font-family:'Helvetica Neue',Arial,sans-serif;padding:5vh 4vw}
+h1{font:italic 500 clamp(36px,5vw,64px)/1.1 'Cormorant Garamond',Georgia,serif;color:var(--gold);text-align:center;margin:0}
+.sub{text-align:center;opacity:.75;margin:10px 0 4vh;font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+label,.lb{display:block;font:italic 500 24px 'Cormorant Garamond',Georgia,serif;color:var(--gold);margin:20px 0 8px}
+input[type=text],textarea{width:100%;padding:13px 14px;border:1px solid rgba(255,246,241,.25);border-radius:8px;background:rgba(0,0,0,.25);color:var(--white);font:inherit;font-size:17px}
+textarea{min-height:190px;resize:vertical}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{border:1px solid rgba(255,246,241,.3);background:none;color:var(--white);border-radius:10px;padding:8px 14px;font-size:22px;cursor:pointer;line-height:1.2}
+.opt[aria-pressed=true]{border-color:var(--hot);background:rgba(255,61,139,.18)}
+.sw{width:46px;height:46px;padding:0;border-radius:50%;font-size:0}
+.err{color:#FFB3C8;min-height:22px;margin-top:14px;font-size:15px}
+.go{margin-top:6px;width:100%;padding:15px;border:0;border-radius:30px;background:var(--hot);color:#fff;font:500 19px 'Playfair Display',Georgia,serif;cursor:pointer}
+.go:disabled{opacity:.5;cursor:default}
+.pv{position:sticky;top:20px}
+.pw{filter:drop-shadow(0 18px 22px rgba(0,0,0,.4));transform:rotate(-1deg)}
+.paper{position:relative;min-height:380px;padding:36px 30px;border-radius:2px;color:#3B2420;background-color:var(--pc,#F7D9DF);background-image:repeating-linear-gradient(to bottom,transparent 0 35px,rgba(110,60,60,.2) 35px 36px),radial-gradient(rgba(255,255,255,.4) 1px,transparent 1.5px);background-size:auto,6px 6px;overflow-wrap:anywhere}
+.paper::before{content:"";position:absolute;top:-13px;left:50%;width:120px;height:28px;margin-left:-60px;background:rgba(255,246,241,.6);transform:rotate(-2deg);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.paper::after{content:"";position:absolute;right:0;bottom:0;width:38px;height:38px;background:linear-gradient(135deg,transparent 50%,rgba(0,0,0,.16) 50%)}
+.pm{font-size:26px;line-height:36px;white-space:pre-wrap}
+.pn{margin-top:18px;font:italic 500 22px 'Cormorant Garamond',Georgia,serif}
+.hp{position:absolute;left:-9999px}
+#done{position:fixed;inset:0;z-index:10;background:var(--brown);display:none;flex-direction:column;align-items:center;justify-content:center;gap:40px;opacity:0;transition:opacity 1s}
+#done.on{display:flex}#done.show{opacity:1}
+.env{position:relative;width:280px;height:180px}
+.lt{position:absolute;left:16px;right:16px;top:-80px;height:160px;background:var(--white);border-radius:3px;transition:top 1.4s ease .3s;z-index:1}
+.bd{position:absolute;inset:0;background:#E3A0AE;border-radius:6px;z-index:2}
+.fl{position:absolute;left:0;right:0;top:0;height:105px;background:#D98694;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transform:rotateX(180deg);transition:transform 1.2s ease 1.9s;z-index:3}
+.sl{position:absolute;left:50%;top:84px;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--hot);opacity:0;transition:opacity .8s ease 3.1s;z-index:4}
+.run .lt{top:14px}.run .fl{transform:none}.run .sl{opacity:1}
+#done p{margin:0;font:italic 500 clamp(26px,4vw,42px)/1.3 'Cormorant Garamond',Georgia,serif;color:var(--gold);text-align:center;padding:0 6vw;opacity:0;transition:opacity 1.6s ease 3.4s}
+#done .run~p{opacity:1}
+@media(prefers-reduced-motion:reduce){.lt,.fl,.sl,#done p{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+</head>
+<body>
+<h1>A little surprise for Zoza</h1>
+<p class="sub">Write her a birthday message. Only she will read it, on her birthday.</p>
+<div class="wrap">
+<div>
+<label for="nm">Your name</label>
+<input type="text" id="nm" maxlength="60" autocomplete="off">
+<label for="ms">Your message</label>
+<textarea id="ms" maxlength="1200" dir="auto"></textarea>
+<span class="lb">Font style</span>
+<div class="opts" id="fonts"></div>
+<span class="lb">Paper</span>
+<div class="opts" id="papers"></div>
+<div class="err" id="err" role="alert"></div>
+<button class="go" id="send">Seal the envelope</button>
+</div>
+<div class="pv">
+<span class="lb" style="margin-top:0">Preview</span>
+<div class="pw"><div class="paper" id="pp"><div class="pm" id="pm" dir="auto"></div><div class="pn" id="pn"></div></div></div>
+</div>
+</div>
+<div id="done"><div class="env" id="env"><div class="lt"></div><div class="bd"></div><div class="fl"></div><div class="sl"></div></div><p>Your little surprise is on its way to Zoza!</p></div>
+<script>
+/* ===== EASY SETTINGS ===== */
+const SUPA_URL="https://kkawqokkdptqnvndtcmy.supabase.co";
+const SUPA_KEY="sb_publishable_5J1j6Tzub4oJuDEi--6dXg_FSFO4pUQ";
+const FONTS={cormorant:["'Cormorant Garamond',Georgia,serif","Aa"],script:["'Great Vibes',cursive","Aa"],playfair:["'Playfair Display',Georgia,serif","Aa"],markazi:["'Markazi Text',serif","عربي"],amiri:["'Amiri',serif","كل سنة"],messiri:["'El Messiri',sans-serif","أهلاً"]};
+const PAPERS={blush:"#F7D9DF",cream:"#FBF0E4",rose:"#EFB5C3",kraft:"#D9B99B"};
+/* ========================= */
+const $=id=>document.getElementById(id);
+let font="cormorant",paper="blush";
+function pick(box,map,cur,fn,sw){const el=$(box);Object.keys(map).forEach(k=>{const b=document.createElement("button");b.type="button";b.className="opt"+(sw?" sw":"");b.setAttribute("aria-pressed",k===cur);b.setAttribute("aria-label",k);if(sw)b.style.background=map[k];else{b.style.fontFamily=map[k][0];b.textContent=map[k][1]}b.onclick=()=>{[...el.children].forEach(x=>x.setAttribute("aria-pressed",x===b));fn(k)};el.appendChild(b)})}
+function draw(){const p=$("pp");p.style.setProperty("--pc",PAPERS[paper]);$("pm").style.fontFamily=FONTS[font][0];$("pm").textContent=$("ms").value||"Your message will look like this…";$("pn").textContent=$("nm").value?"— "+$("nm").value:""}
+pick("fonts",FONTS,font,k=>{font=k;draw()});
+pick("papers",PAPERS,paper,k=>{paper=k;draw()},true);
+$("nm").oninput=$("ms").oninput=draw;draw();
+function chime(){try{const c=new(window.AudioContext||window.webkitAudioContext)(),g=c.createGain();g.gain.value=.5;g.connect(c.destination);[[3.1,880],[3.3,1318]].forEach(([t,f])=>{const o=c.createOscillator(),v=c.createGain();o.frequency.value=f;v.gain.setValueAtTime(0,c.currentTime+t);v.gain.linearRampToValueAtTime(.08,c.currentTime+t+.03);v.gain.exponentialRampToValueAtTime(.001,c.currentTime+t+1.2);o.connect(v);v.connect(g);o.start(c.currentTime+t);o.stop(c.currentTime+t+1.3)})}catch(e){}}
+function finish(){const d=$("done");d.classList.add("on");requestAnimationFrame(()=>{d.classList.add("show");setTimeout(()=>$("env").classList.add("run"),400);chime()})}
+$("send").onclick=async()=>{
+const name=$("nm").value.trim(),message=$("ms").value.trim(),e=$("err");e.textContent="";
+if(!name){e.textContent="Please write your name.";$("nm").focus();return}
+if(!message){e.textContent="Please write your message.";$("ms").focus();return}
+try{const t=+localStorage.getItem("zz_last")||0;if(Date.now()-t<20000){e.textContent="Please wait a few seconds before sending again.";return}}catch(x){}
+const b=$("send");b.disabled=true;b.textContent="Sending…";
+try{
+const r=await fetch(SUPA_URL+"/rest/v1/messages",{method:"POST",headers:{apikey:SUPA_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name:name,message:message,font:font,paper:paper})});
+if(!r.ok)throw new Error(r.status);
+try{localStorage.setItem("zz_last",Date.now())}catch(x){}
+finish();
+}catch(x){e.textContent="Sorry, it didn’t send. Your message is still here, please try again.";b.disabled=false;b.textContent="Seal the envelope"}
+};
+</script>
+</body>
+</html>
